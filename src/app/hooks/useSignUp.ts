@@ -21,14 +21,12 @@ interface RegisterPlayerPayload {
 }
 
 // Backend response interfaces
-interface BackendResponseData {
-    "new player_id": string;
-}
+
 
 interface BackendResponse {
     status: string;
     message: string;
-    data: BackendResponseData;
+    data: any;
 }
 
 export function useSignUp() {
@@ -55,6 +53,8 @@ export function useSignUp() {
             })
 
             const data: BackendResponse = await response.json()
+
+            data.data.player_id
             
             // Add detailed logging to debug the response
             console.log("API Response:", data);
